@@ -545,3 +545,17 @@ p { margin: 0; }
   .sel-card { width: 84vw; }
   .sel-cover { height: auto; min-height: 520px; }
 }
+
+/* ---- Hero buttons, things I've built, extra skills ---- */
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.built { margin-top: 36px; }
+.built li { display: flex; flex-direction: column; }
+.built h3 { margin: 14px 0 10px; font: 400 24px/1.1 var(--serif); }
+.built .built-how { margin-top: auto; padding-top: 18px; font-size: 13px; color: #D8B56E; }
+.built a { margin-top: 10px; font-size: 14px; color: var(--paper); }
+.cmap-more { margin-top: 0; border-top: 0; }
+.hero-line > span { padding-bottom: .2em; margin-bottom: -.2em; }
+.cmap-more .cm-ev { padding-left: 0; }
+.cmap-more .cm-ev li { margin: 0; font-size: 16px; }
+.xp-more summary { gap: 16px; }
+.xp-more summary::after { flex: none; }

@@ -73,7 +73,7 @@
       .to(".bar", { yPercent: 0, duration: 1 }, "<.2")
       .to(".hero-foot", { opacity: 1, y: 0, duration: 1 }, "<.3");
     // count up the ledger figure
-    const cnt = $("#count-projects"); const target = +cnt.textContent; const c = { v: 0 };
+    const cnt = $("#count-tools"); const target = +cnt.textContent; const c = { v: 0 };
     tl.to(c, { v: target, duration: 1.4, ease: "power3.out", onUpdate: () => { cnt.textContent = Math.round(c.v); } }, "<");
 
     // gentle drift of hero lines while scrolling away
@@ -134,8 +134,7 @@
     ST.create({ trigger: ".week", start: "top 85%", once: true,
       onEnter: () => gsap.to(week, { opacity: 1, x: 0, duration: .8, ease: EASE, stagger: .12 }) });
     fadeUp($$(".month, .plays li, .xp-role, .xp-more"));
-    const more = $(".xp-more");
-    if (more) more.addEventListener("toggle", () => { if (lenis) lenis.resize(); ST.refresh(); });
+    $$(".xp-more").forEach(more => more.addEventListener("toggle", () => { if (lenis) lenis.resize(); ST.refresh(); }));
   }
   function toggle(body, open) {
     if (open) {

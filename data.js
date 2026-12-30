@@ -3,7 +3,7 @@
 
 window.SITE = {
   name: "Hrithika Patalay",
-  role: "Brand & go-to-market strategist",
+  role: "Go-to-market marketer who builds AI tools",
   location: "London",
   email: "hpatalay.freelance@gmail.com",
   linkedin: "https://www.linkedin.com/in/hrithika-patalay-338713172/",
@@ -672,8 +672,24 @@ window.PROJECTS = [
   },
 ];
 
+// Tools Hrithika has built. Add link: "https://github.com/..." to a tool to show a "See the code" link.
+window.BUILDS = [
+  { tag: "Workflow automation", name: "Job Bot",
+    text: "Share a job link and it logs the role in a tracker, tailors a CV and drafts the answers. I review and submit everything myself.",
+    how: "Telegram, Google Sheets and Drive" },
+  { tag: "Learning assistant", name: "Reel Bot",
+    text: "Turns Instagram and TikTok reels into a summary, the resource links and questions that test what I remember.",
+    how: "Telegram, with transcription and an AI model running locally" },
+  { tag: "Accessibility", name: "Arrival Time Calculator",
+    text: "Works backwards from when you need to arrive to when you need to start. Made for neurodivergent people who live with time blindness.",
+    how: "AI-assisted app" },
+  { tag: "Culture", name: "Vedic astrology tool",
+    text: "Makes a body of Indian cultural knowledge easy to explore, for people who have never studied it.",
+    how: "AI-assisted app" },
+];
+
 // Capability map: the disciplines hiring teams ask for, each with evidence.
-// src: "Deloitte" or "Hult". slug links to a project page.
+// more: true puts a row under "More skills". src: "Deloitte", "Hult", "Built" or "Earlier". slug links to a project page.
 window.CAPABILITY_MAP = [
   { name: "Go-to-market strategy & product launch", ev: [
     { src: "Deloitte", text: "Contributed to the go-to-market launch of a tax-technology offering: 46% adoption across 120 clients" },
@@ -681,42 +697,45 @@ window.CAPABILITY_MAP = [
     { src: "Hult", text: "ClearAir Works India go-to-market plan (individual)", slug: "clearair-works" } ] },
   { name: "Pipeline management & revenue operations", ev: [
     { src: "Deloitte", text: "Managed and forecast a ~£10m pipeline across 200+ EMEA clients in Salesforce, with an opportunity database running since FY22" } ] },
+  { name: "AI search, AEO & digital strategy", ev: [
+    { src: "Hult", text: "vivo visibility audit across ChatGPT, Gemini, Claude and Perplexity", slug: "vivo-x200-fe", live: true },
+    { src: "Hult", text: "Digital Brain Map GenAI product and go-to-market (individual)", slug: "ai-strategy" } ] },
+  { name: "Automation & AI tools", ev: [
+    { src: "Built", text: "Four personal tools, including an application pipeline bot that logs, tailors and drafts" },
+    { src: "Hult", text: "Where GenAI fits in the luxury fashion value chain", slug: "ai-luxury-fashion" } ] },
+  { name: "Sales enablement & proposal strategy", ev: [
+    { src: "Deloitte", text: "A 300+ proposal library indexed by industry, service, country and pricing; proposals and RFP responses for 53 clients; roadshow and client-workshop content" } ] },
   { name: "Win/loss analysis & market intelligence", ev: [
     { src: "Deloitte", text: "Win/loss tracking for every opportunity; a monthly MARCOM report for firm leadership on pipeline performance, sector coverage, win/loss and quarterly priorities, presented by the Partner" } ] },
-  { name: "Sales enablement & proposal strategy", ev: [
-    { src: "Deloitte", text: "A 300+ proposal library indexed by industry, service, country and pricing; 53 proposals and RFP responses; roadshow and client-workshop content" } ] },
-  { name: "Lifecycle, retention & account expansion", ev: [
-    { src: "Deloitte", text: "Renewal campaign with a 40–50% win rate on renewal opportunities; pull through services for existing clients" } ] },
   { name: "Pricing & commercial negotiation", ev: [
     { src: "Deloitte", text: "Pricing and negotiation support on client contracts" },
     { src: "Hult", text: "upGrad pricing architecture (individual)", slug: "upgrad-pricing" },
     { src: "Hult", text: "Reliance Jio good-better-best pricing", slug: "reliance-jio" } ] },
-  { name: "Marketing & BD operations, process design", ev: [
-    { src: "Deloitte", text: "Streamlined the business development workflow into one consistent pipeline view for leadership; one go-to-market process across two tax service lines; client acceptance and conflict checks" } ] },
-  { name: "Financial analysis & investment narrative", ev: [
-    { src: "Hult", text: "American Express long-term investment case for a pension fund", slug: "american-express" },
-    { src: "Deloitte", text: "Three years inside a tax practice: tax returns, legislation research and compliance advice" } ] },
-  { name: "Brand strategy & positioning", ev: [
-    { src: "Hult", text: "Bentley Motors repositioning", slug: "bentley-motors", live: true },
-    { src: "Hult", text: "Canada Goose 2036", slug: "canada-goose-2036" },
-    { src: "Hult", text: "Long Lane board proposal (individual)", slug: "long-lane" } ] },
-  { name: "AI search, AEO & digital strategy", ev: [
-    { src: "Hult", text: "vivo visibility audit across ChatGPT, Gemini, Claude and Perplexity", slug: "vivo-x200-fe", live: true },
-    { src: "Hult", text: "Digital Brain Map GenAI product and go-to-market (individual)", slug: "ai-strategy" } ] },
-  { name: "Customer insight & primary research", ev: [
-    { src: "Hult", text: "FRED Bakery: 69 survey responses and 299 passers-by observed over five days", slug: "fred-bakery" },
-    { src: "Hult", text: "Stakeholder interview with a London GP", slug: "design-thinking" } ] },
   { name: "Marketing analytics, measurement & attribution", ev: [
     { src: "Hult", text: "FRED Bakery multi-touch attribution: last-click over-valued Google by 46%", slug: "fred-bakery" },
     { src: "Hult", text: "Nykaa Man acquisition plan with RFM and LTV:CAC", slug: "nykaa-man" },
     { src: "Hult", text: "eCommerce recovery forecast", slug: "data-viz" } ] },
-  { name: "Consumer psychology & behavioural science", ev: [
+  { more: true, name: "Lifecycle, retention & account expansion", ev: [
+    { src: "Deloitte", text: "Renewal campaign with a 40–50% win rate on renewal opportunities; pull through services for existing clients" } ] },
+  { more: true, name: "Marketing & BD operations, process design", ev: [
+    { src: "Deloitte", text: "Streamlined the business development workflow into one consistent pipeline view for leadership; one go-to-market process across two tax service lines; client acceptance and conflict checks" } ] },
+  { more: true, name: "Financial analysis & investment narrative", ev: [
+    { src: "Hult", text: "American Express long-term investment case for a pension fund", slug: "american-express" },
+    { src: "Deloitte", text: "Three years inside a tax practice: tax returns, legislation research and compliance advice" } ] },
+  { more: true, name: "Brand strategy & positioning", ev: [
+    { src: "Hult", text: "Bentley Motors repositioning", slug: "bentley-motors", live: true },
+    { src: "Hult", text: "Canada Goose 2036", slug: "canada-goose-2036" },
+    { src: "Hult", text: "Long Lane board proposal (individual)", slug: "long-lane" } ] },
+  { more: true, name: "Customer insight & primary research", ev: [
+    { src: "Hult", text: "FRED Bakery: 69 survey responses and 299 passers-by observed over five days", slug: "fred-bakery" },
+    { src: "Hult", text: "Stakeholder interview with a London GP", slug: "design-thinking" } ] },
+  { more: true, name: "Consumer psychology & behavioural science", ev: [
     { src: "Hult", text: "Airbnb behaviour-change strategy", slug: "airbnb-stay-mindfully" },
     { src: "Hult", text: "The Creativity Suite neuromarketing pitch", slug: "red-yellow-agency" } ] },
-  { name: "Content, social & community", ev: [
+  { more: true, name: "Content, social & community", ev: [
     { src: "Hult", text: "FRED Bakery social analysis: TikTok engagement at 19 times the benchmark", slug: "fred-bakery" },
     { src: "Hult", text: "The Hidden Influence Society content strategy", slug: "hidden-influence-society" } ] },
-  { name: "Events & field marketing", ev: [
+  { more: true, name: "Events & field marketing", ev: [
     { src: "Deloitte", text: "Guest list and welcome gifts for a 250-guest tax summit in London; roadshow content for EU tax services" },
     { src: "Earlier", text: "Led a college's first Korean culture festival in Hyderabad, with State Government sponsorship" } ] },
 ];

@@ -9,13 +9,21 @@
   const formatLabel = p => p.format === "Client" ? "Client project" : p.format;
 
   // ---------- static bits ----------
-  $("#count-projects").textContent = P.length;
+  $("#count-tools").textContent = (window.BUILDS || []).length;
   $("#count-all").textContent = P.length;
   $("#year").textContent = new Date().getFullYear();
   $("#mail").href = "mailto:" + S.email;
   $("#cv").href = S.cv;
   $("#li").href = S.linkedin;
   $("#meet").href = S.meeting;
+  $("#hero-cv").href = S.cv;
+  $("#hero-meet").href = S.meeting;
+
+  // ---------- things I've built ----------
+  $("#built-list").innerHTML = (window.BUILDS || []).map(b => `<li>
+      <span class="play-tag">${esc(b.tag)}</span><h3>${esc(b.name)}</h3>
+      <p>${esc(b.text)}</p><p class="built-how">${esc(b.how)}</p>
+      ${b.link ? `<a href="${esc(b.link)}" target="_blank" rel="noopener">See the code</a>` : ""}</li>`).join("");
 
   // name or official logo (logos are only used for Hult case-study brands)
   const mark = (name, logo, cls) => logo
@@ -27,7 +35,7 @@
   ].join("");
 
   // ---------- capability map ----------
-  $("#cmap").innerHTML = CMAP.map((c, i) => `<li class="cm-row">
+  const capRow = (c, i) => `<li class="cm-row">
       <span class="cm-n">${String(i + 1).padStart(2, "0")}</span>
       <h3 class="cm-name">${esc(c.name)}</h3>
       <ul class="cm-ev">${c.ev.map(e => {
@@ -38,7 +46,10 @@
           : esc(e.text);
         return `<li>${tag}<span>${body}${live}</span></li>`;
       }).join("")}</ul>
-    </li>`).join("");
+    </li>`;
+  const capMain = CMAP.filter(c => !c.more), capMore = CMAP.filter(c => c.more);
+  $("#cmap").innerHTML = capMain.map(capRow).join("");
+  $("#cmap-more").innerHTML = capMore.map((c, i) => capRow(c, i + capMain.length)).join("");
 
   // ---------- work tab: grid of everything ----------
   let filter = "all";
